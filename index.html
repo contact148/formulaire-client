@@ -1,80 +1,76 @@
 <!DOCTYPE html>
 <html lang="fr">
   <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Formulaire de Demande - 10 Mètres Carrés</title>
-      <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande CAO</title>
+  <link rel="stylesheet" href="style.css">
   </head>
 <body>
-      <div class="container">
-                <div class="logo-section">
-                              <img src="logo.png" alt="Logo 10 Mètres Carrés" class="logo">
-                </div>div>
-
-                <header>
-                              <h1>Demande CAO</h1>
-                            <div class="info-section">
-                                            <p>📐 Conception 3D = 48h</p>
-                                            <p>🔧 Modifications = 24 à 48h</p>
-                                            <p>💎 Conception complexe: 90€ HT</p>
-                                            <p>✨ Conception simple: 70€ HT</p>
-                                            <p>💬 WhatsApp: 07 69 96 39 81</p>
-                                            <p>📅 9h - 18h / Lundi - Samedi</p>
-                            </div>div>
-                </header>
-      
-              <form id="demande-form">
-                          <div class="form-group">
-                                          <label for="metal-type">Type de Métal *</label>label>
-                                          <select id="metal-type" name="metalType" required>
-                                                              <option value="">-- Sélectionnez un métal --</option>option>
-                                                              <option value="Or Jaune 18k">🟡 Or Jaune 18k</option>option>
-                                                              <option value="Or blanc/gris 18k">⚪ Or blanc/gris 18k</option>option>
-                                                              <option value="Or Rose 18k">🌹 Or Rose 18k</option>option>
-                                                              <option value="Autre">❓ Autre (à préciser plus bas)</option>option>
-                                          </select>select>
-                          </div>div>
-              
-                          <div class="form-group">
-                                          <label for="dimensions">Dimensions des pierres *</label>label>
-                                          <textarea id="dimensions" name="dimensionsPierres" placeholder="Pour faciliter le sertissage, indiquer: largeur, longueur et épaisseur." required></textarea>
-                          </div>div>
-              
-                          <div class="form-group">
-                                          <label for="details">Détails supplémentaires</label>label>
-                                          <textarea id="details" name="detailsSupp" placeholder="Ajoutez ici toute information ou précision utile à votre demande"></textarea>
-                          </div>div>
-              
-                          <div class="form-group">
-                                          <label for="fichiers">Fichiers (Photos ou fichiers 3D)</label>label>
-                                          <div class="file-input-wrapper">
-                                                              <input type="file" id="fichiers" name="fichiers" multiple accept="image/*,.dwg,.obj,.step,.stp,.iges,.igs,.stl">
-                                                              <span class="file-input-text">Cliquez ou déposez des fichiers ici</span>span>
-                                          </div>div>
-                                          <small>Formats acceptés: images, DWG, OBJ, STEP, IGES, STL</small>
-                          </div>div>
-              
-                          <div class="form-group checkbox">
-                                          <input type="checkbox" id="plan-checkbox" name="demanderPlan">
-                                          <label for="plan-checkbox">Je demande un plan des pierres</label>label>
-                          </div>div>
-              
-                          <div class="form-group form-group-client">
-                                          <label for="client-name">Client <span class="client-info">(pour identifier le client)</span>span></label>label>
-                                          <input type="text" id="client-name" name="clientName" readonly class="read-only">
-                                          <small>Pré-rempli automatiquement</small>
-                          </div>div>
-              
-                          <button type="submit" class="btn-submit">Soumettre ma demande</button>button>
-              
-                          <div id="status-message" class="status-message"></div>div>
-              </form>form>
-      </div>div>
-
-    <script src="script.js"></script>
+  <div class="container">
+    <div class="logo-section">
+      <img src="logo.png" alt="Logo 10 Metres Carres" class="logo">
+    </div>div>
+    <header>
+      <h1>Demande CAO</h1>
+    <p class="subtitle">Decrivez votre projet</p>p>
+    <div class="info-grid">
+    <div>Conception 3D 48h</div>
+    <div>Modifications 24-48h</div>
+    <div>Complexe 90 EUR HT</div>
+    <div>Simple 70 EUR HT</div>
+    <div>WhatsApp 07 69 96 39 81</div>
+    <div>9h-18h Lun-Sam</div>
+    </div>
+    </header>header>
+  <form id="form">
+  <div class="form-group">
+    <label for="metal">Type de Metal</label>label>
+    <select id="metal" name="metal" required>
+      <option value="">Selectionnez</option>option>
+      <option value="Or Jaune 18k">Or Jaune 18k</option>option>
+      <option value="Or blanc 18k">Or blanc 18k</option>option>
+      <option value="Or Rose 18k">Or Rose 18k</option>option>
+      <option value="Argent 925">Argent 925</option>option>
+      <option value="Platine">Platine</option>option>
+      <option value="Autre">Autre</option>option>
+    </select>select>
+  </div>
+    <div class="form-group">
+      <label for="dimensions">Dimensions</label>label>
+      <textarea id="dimensions" name="dimensions" placeholder="Largeur, longueur, epaisseur" required></textarea>
+    </div>
+    <div class="form-group">
+      <label for="details">Details</label>label>
+      <textarea id="details" name="details" placeholder="Precisions sur votre demande"></textarea>
+    </div>
+    <div class="form-group">
+      <label for="files">Fichiers</label>label>
+      <div class="file-input">
+        <input type="file" id="files" name="files" multiple>
+        <span>Cliquez ou deposez vos fichiers</span>
+      </div>
+    <small>Images, DWG, OBJ, STEP, IGES, STL</small>
+    </div>
+  <div class="form-group">
+  <label for="client">Client</label>label>
+  <input type="text" id="client" name="client" readonly class="read-only">
+  </div>
+  <button type="submit" class="btn-submit">Envoyer</button>button>
+  <div id="success" class="success-msg" style="display:none;">
+  <div class="success-text">
+  <p class="title">Formulaire envoye Merci</p>p>
+  <p>Commande traitee en moyenne sous 48h</p>
+  <p>Si infos manquent contact par WhatsApp</p>
+  </div>
+  <button type="button" class="btn-new" onclick="location.reload()">Envoyer autre reponse</button>button>
+  </div>
+  </form>form>
+  </div>
+<script src="script.js"></script>
 </body>
-</html>html></small></small></p></p></h1>
-                </header>
+</html>html></p></p></small></span>
+  </div></div></h1>
+    </header>
 </body></title>
   </head>
