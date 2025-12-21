@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Formulaire de Demande - 10 Mètres Carrés</title>
+      <link rel="stylesheet" href="style.css">
+  </head>
+<body>
+      <div class="container">
+                <header>
+                              <h1>Formulaire de Demande CAO</h1>
+                            <p>Décrivez votre projet de conception 3D</p>
+                </header>
+      
+              <form id="demande-form">
+                          <!-- Client Name (Read-only) -->
+                          <div class="form-group">
+                                          <label for="client-name">Client *</label>label>
+                                          <input 
+                                                                type="text" 
+                                                                id="client-name" 
+                                                                name="clientName" 
+                                                                readonly
+                                                                class="read-only"
+                                                            >
+                                          <small>Pré-rempli automatiquement</small>
+                          </div>div>
+              
+                          <!-- Dimensions -->
+                          <div class="form-group">
+                                          <label for="dimensions">Dimensions des pierres *</label>label>
+                                          <textarea 
+                                                                id="dimensions" 
+                                                                name="dimensionsPierres"
+                                                                placeholder="Largeur, longueur et épaisseur (ex: L: 100cm, l: 50cm, é: 30cm)"
+                                                                required
+                                                            ></textarea>
+                          </div>div>
+              
+                          <!-- Details -->
+                          <div class="form-group">
+                                          <label for="details">Détails supplémentaires</label>label>
+                                          <textarea 
+                                                                id="details" 
+                                                                name="detailsSupp"
+                                                                placeholder="Ajoutez ici toute information ou précision concernant votre projet"
+                                                            ></textarea>
+                          </div>div>
+              
+                          <!-- File Upload -->
+                          <div class="form-group">
+                                          <label for="fichiers">Fichiers (Photos ou fichiers 3D)</label>label>
+                                          <div class="file-input-wrapper">
+                                                              <input 
+                                                                                        type="file" 
+                                                                                        id="fichiers" 
+                                                                                        name="fichiers"
+                                                                                        multiple
+                                                                                        accept="image/*,.dwg,.obj,.step,.stp,.iges,.igs,.stl"
+                                                                                    >
+                                                              <span class="file-input-text">Cliquez ou déposez des fichiers ici</span>span>
+                                          </div>div>
+                                          <small>Formats acceptés: images, DWG, OBJ, STEP, IGES, STL</small>
+                          </div>div>
+              
+                          <!-- Checkbox -->
+                          <div class="form-group checkbox">
+                                          <input 
+                                                                type="checkbox" 
+                                                                id="plan-checkbox" 
+                                                                name="demanderPlan"
+                                                            >
+                                          <label for="plan-checkbox">Je demande un plan des pierres</label>label>
+                          </div>div>
+              
+                          <!-- Submit Button -->
+                          <button type="submit" class="btn-submit">Soumettre ma demande</button>button>
+              
+                          <!-- Status Message -->
+                          <div id="status-message" class="status-message"></div>div>
+              </form>form>
+      </div>div>
+
+    <script src="script.js"></script>
+</body>
+</html>html></textarea></textarea></small></p></h1>
+                </header>
+</body></title>
+  </head>
