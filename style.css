@@ -1,413 +1,508 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Cormorant+Garamond:wght@400;500;600&display=swap');
 
+/* Fade-in animation */
+@keyframes fadeInUp {
+              from {
+                              opacity: 0;
+                              transform: translateY(20px);
+              }
+              to {
+                              opacity: 1;
+                              transform: translateY(0);
+              }
+}
+
 * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+              margin: 0;
+              padding: 0;
+              box-sizing: border-box;
 }
 
 :root {
-            /* New blue and purple color scheme */
-            --primary-dark: #1a1a3e;      /* Very dark blue-purple */
-            --primary-purple: #2d1b69;    /* Deep purple */
-            --accent-blue: #3d5afe;       /* Medium blue */
-            --accent-light: #7c3aed;      /* Violet */
-            --background-light: #f0f4ff;  /* Light blue background */
-            --text-primary: #1a1a3e;      /* Dark text */
-            --text-secondary: #5a5a7a;    /* Medium gray-blue */
-            --border-color: #d1d8f0;      /* Light blue border */
-            --white: #ffffff;
+              /* Blue and purple color scheme */
+              --primary-dark: #1a1a3e;      
+              --primary-purple: #2d1b69;    
+              --accent-blue: #3d5afe;       
+              --accent-light: #7c3aed;      
+              --background-light: #f0f4ff;  
+              --text-primary: #1a1a3e;      
+              --text-secondary: #5a5a7a;    
+              --border-color: #d1d8f0;      
+              --white: #ffffff;
 }
 
 html {
-            scroll-behavior: smooth;
+              scroll-behavior: smooth;
 }
 
 body {
-            font-family: 'Cormorant Garamond', serif;
-            line-height: 1.8;
-            color: var(--text-primary);
-            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a3e 50%, #2d1b69 100%);
-            background-attachment: fixed;
-            min-height: 100vh;
-            padding: 40px 20px;
-            letter-spacing: 0.5px;
+              font-family: 'Cormorant Garamond', serif;
+              line-height: 1.8;
+              color: var(--text-primary);
+              background: linear-gradient(135deg, #0f0f1e 0%, #1a1a3e 50%, #2d1b69 100%);
+              background-attachment: fixed;
+              min-height: 100vh;
+              padding: 40px 20px;
+              letter-spacing: 0.5px;
+              /* Texture papier feutré */
+              background-image: 
+                              linear-gradient(135deg, #0f0f1e 0%, #1a1a3e 50%, #2d1b69 100%),
+                              url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" seed="2" /></filter><rect width="100%" height="100%" fill="%23000000" filter="url(%23noise)" opacity="0.03"/></svg>');
+              background-size: cover, 100px 100px;
+              background-attachment: fixed, fixed;
+              background-blend-mode: overlay, multiply;
 }
 
 .container {
-            max-width: 700px;
-            margin: 0 auto;
-            background: var(--white);
-            box-shadow: 0 20px 60px rgba(45, 27, 105, 0.25);
-            border-radius: 8px;
-            overflow: hidden;
+              max-width: 700px;
+              margin: 0 auto;
+              background: var(--white);
+              box-shadow: 0 20px 60px rgba(45, 27, 105, 0.25);
+              border-radius: 8px;
+              overflow: hidden;
+              animation: fadeInUp 0.8s ease-out;
 }
 
 header {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-purple) 100%);
-            color: var(--white);
-            padding: 80px 40px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
+              background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-purple) 100%);
+              color: var(--white);
+              padding: 80px 40px;
+              text-align: center;
+              position: relative;
+              overflow: hidden;
+              animation: fadeInUp 0.8s ease-out 0.1s both;
 }
 
 header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at top right, rgba(125, 58, 237, 0.2) 0%, transparent 70%);
-            pointer-events: none;
+              content: '';
+              position: absolute;
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              background: radial-gradient(circle at top right, rgba(125, 58, 237, 0.2) 0%, transparent 70%);
+              pointer-events: none;
 }
 
 header h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 56px;
-            margin-bottom: 15px;
-            font-weight: 700;
-            letter-spacing: 3px;
-            position: relative;
-            z-index: 1;
-            color: var(--white);
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+              font-family: 'Playfair Display', serif;
+              font-size: 56px;
+              margin-bottom: 15px;
+              font-weight: 700;
+              letter-spacing: 3px;
+              position: relative;
+              z-index: 1;
+              color: var(--white);
+              text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
 header p {
-            font-size: 18px;
-            opacity: 0.95;
-            font-weight: 400;
-            position: relative;
-            z-index: 1;
-            letter-spacing: 1.5px;
-            color: var(--white);
+              font-size: 18px;
+              opacity: 0.95;
+              font-weight: 400;
+              position: relative;
+              z-index: 1;
+              letter-spacing: 1.5px;
+              color: var(--white);
 }
 
 form {
-            padding: 60px 45px;
+              padding: 60px 45px;
+              animation: fadeInUp 0.8s ease-out 0.2s both;
 }
 
 .form-group {
-            margin-bottom: 35px;
+              margin-bottom: 35px;
+              animation: fadeInUp 0.8s ease-out forwards;
+              opacity: 0;
 }
 
+/* Stagger animation for form groups */
+.form-group:nth-child(1) { animation-delay: 0.3s; }
+.form-group:nth-child(2) { animation-delay: 0.35s; }
+.form-group:nth-child(3) { animation-delay: 0.4s; }
+.form-group:nth-child(4) { animation-delay: 0.45s; }
+.form-group:nth-child(5) { animation-delay: 0.5s; }
+.form-group:nth-child(6) { animation-delay: 0.55s; }
+
 label {
-            display: block;
-            margin-bottom: 12px;
-            font-weight: 600;
-            color: var(--primary-dark);
-            font-size: 16px;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            font-family: 'Cormorant Garamond', serif;
+              display: block;
+              margin-bottom: 12px;
+              font-weight: 600;
+              color: var(--primary-dark);
+              font-size: 16px;
+              letter-spacing: 0.8px;
+              text-transform: uppercase;
+              font-family: 'Cormorant Garamond', serif;
+}
+
+.client-info {
+              font-weight: 400;
+              font-size: 13px;
+              text-transform: lowercase;
+              letter-spacing: 0.3px;
+              color: var(--text-secondary);
+              margin-left: 5px;
 }
 
 input[type="text"],
 textarea,
-input[type="file"] {
-            width: 100%;
-            padding: 16px 18px;
-            border: 2px solid var(--border-color);
-            background: var(--white);
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 16px;
-            transition: all 0.4s ease;
-            color: var(--text-primary);
-            letter-spacing: 0.3px;
-            border-radius: 4px;
+input[type="file"],
+select {
+              width: 100%;
+              padding: 16px 18px;
+              border: 2px solid var(--border-color);
+              background: var(--white);
+              font-family: 'Cormorant Garamond', serif;
+              font-size: 16px;
+              transition: all 0.4s ease;
+              color: var(--text-primary);
+              letter-spacing: 0.3px;
+              border-radius: 4px;
+}
+
+select {
+              cursor: pointer;
+              appearance: none;
+              background-image: url('data:image/svg+xml;charset=UTF-8,<svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="%237c3aed" stroke-width="2" stroke-linecap="round"/></svg>');
+              background-repeat: no-repeat;
+              background-position: right 15px center;
+              padding-right: 40px;
 }
 
 input[type="text"]:focus,
 textarea:focus,
-input[type="file"]:focus {
-            outline: none;
-            border-color: var(--accent-light);
-            box-shadow: 0 0 0 4px rgba(125, 58, 237, 0.1);
-            background: rgba(125, 58, 237, 0.02);
+input[type="file"]:focus,
+select:focus {
+              outline: none;
+              border-color: var(--accent-light);
+              box-shadow: 0 0 0 4px rgba(125, 58, 237, 0.1);
+              background: rgba(125, 58, 237, 0.02);
+}
+
+select:focus {
+              background-image: url('data:image/svg+xml;charset=UTF-8,<svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="%237c3aed" stroke-width="2" stroke-linecap="round"/></svg>');
+              background-repeat: no-repeat;
+              background-position: right 15px center;
 }
 
 input[type="text"].read-only {
-            background-color: var(--background-light);
-            color: var(--text-secondary);
-            cursor: not-allowed;
-            border-color: var(--border-color);
+              background-color: var(--background-light);
+              color: var(--text-secondary);
+              cursor: not-allowed;
+              border-color: var(--border-color);
 }
 
 textarea {
-            resize: vertical;
-            min-height: 140px;
-            font-size: 16px;
-            line-height: 1.6;
+              resize: vertical;
+              min-height: 140px;
+              font-size: 16px;
+              line-height: 1.6;
 }
 
 textarea:focus {
-            min-height: 160px;
+              min-height: 160px;
 }
 
 small {
-            display: block;
-            margin-top: 10px;
-            font-size: 13px;
-            color: var(--text-secondary);
-            letter-spacing: 0.3px;
+              display: block;
+              margin-top: 10px;
+              font-size: 13px;
+              color: var(--text-secondary);
+              letter-spacing: 0.3px;
 }
 
 .file-input-wrapper {
-            position: relative;
-            border: 3px dashed var(--accent-light);
-            border-radius: 6px;
-            padding: 50px;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.4s ease;
-            background: linear-gradient(135deg, rgba(125, 58, 237, 0.03) 0%, rgba(61, 94, 254, 0.03) 100%);
+              position: relative;
+              border: 3px dashed var(--accent-light);
+              border-radius: 6px;
+              padding: 50px;
+              text-align: center;
+              cursor: pointer;
+              transition: all 0.4s ease;
+              background: linear-gradient(135deg, rgba(125, 58, 237, 0.03) 0%, rgba(61, 94, 254, 0.03) 100%);
 }
 
 .file-input-wrapper:hover {
-            border-color: var(--accent-light);
-            background: linear-gradient(135deg, rgba(125, 58, 237, 0.08) 0%, rgba(61, 94, 254, 0.08) 100%);
-            box-shadow: 0 8px 25px rgba(125, 58, 237, 0.15);
+              border-color: var(--accent-light);
+              background: linear-gradient(135deg, rgba(125, 58, 237, 0.08) 0%, rgba(61, 94, 254, 0.08) 100%);
+              box-shadow: 0 8px 25px rgba(125, 58, 237, 0.15);
 }
 
 .file-input-wrapper input[type="file"] {
-            display: none;
+              display: none;
 }
 
 .file-input-text {
-            color: var(--accent-light);
-            font-weight: 600;
-            font-size: 16px;
-            letter-spacing: 0.5px;
+              color: var(--accent-light);
+              font-weight: 600;
+              font-size: 16px;
+              letter-spacing: 0.5px;
 }
 
 .form-group.checkbox {
-            display: flex;
-            align-items: center;
-            margin-top: 40px;
-            padding-top: 30px;
-            border-top: 2px solid var(--border-color);
+              display: flex;
+              align-items: center;
+              margin-top: 40px;
+              padding-top: 30px;
+              border-top: 2px solid var(--border-color);
 }
 
 .form-group.checkbox input[type="checkbox"] {
-            width: 22px;
-            height: 22px;
-            margin-right: 15px;
-            margin-bottom: 0;
-            cursor: pointer;
-            accent-color: var(--accent-light);
+              width: 22px;
+              height: 22px;
+              margin-right: 15px;
+              margin-bottom: 0;
+              cursor: pointer;
+              accent-color: var(--accent-light);
 }
 
 .form-group.checkbox label {
-            margin-bottom: 0;
-            display: inline;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 400;
-            text-transform: none;
-            letter-spacing: 0.3px;
+              margin-bottom: 0;
+              display: inline;
+              cursor: pointer;
+              font-size: 16px;
+              font-weight: 400;
+              text-transform: none;
+              letter-spacing: 0.3px;
+}
+
+/* Client field at bottom */
+.form-group-client {
+              margin-top: 50px;
+              padding-top: 30px;
+              border-top: 2px solid var(--border-color);
+              background: linear-gradient(135deg, rgba(125, 58, 237, 0.02) 0%, rgba(61, 94, 254, 0.02) 100%);
+              padding: 25px;
+              border-radius: 6px;
+}
+
+.form-group-client label {
+              font-size: 15px;
+              color: var(--text-secondary);
 }
 
 .btn-submit {
-            width: 100%;
-            padding: 18px 20px;
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-purple) 100%);
-            color: var(--white);
-            border: 2px solid var(--accent-light);
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.5s ease;
-            margin-top: 20px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-family: 'Cormorant Garamond', serif;
-            border-radius: 4px;
-            box-shadow: 0 10px 25px rgba(45, 27, 105, 0.2);
+              width: 100%;
+              padding: 18px 20px;
+              background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-purple) 100%);
+              color: var(--white);
+              border: 2px solid var(--accent-light);
+              font-size: 16px;
+              font-weight: 700;
+              cursor: pointer;
+              transition: all 0.5s ease;
+              margin-top: 30px;
+              letter-spacing: 2px;
+              text-transform: uppercase;
+              font-family: 'Cormorant Garamond', serif;
+              border-radius: 4px;
+              box-shadow: 0 10px 25px rgba(45, 27, 105, 0.2);
+              animation: fadeInUp 0.8s ease-out 0.6s both;
 }
 
 .btn-submit:hover {
-            background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-blue) 100%);
-            color: var(--white);
-            box-shadow: 0 15px 40px rgba(125, 58, 237, 0.3);
-            transform: translateY(-2px);
+              background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent-blue) 100%);
+              color: var(--white);
+              box-shadow: 0 15px 40px rgba(125, 58, 237, 0.3);
+              transform: translateY(-2px);
 }
 
 .btn-submit:active {
-            transform: translateY(0);
+              transform: translateY(0);
 }
 
 .btn-submit:disabled {
-            background: var(--background-light);
-            color: var(--text-secondary);
-            border-color: var(--border-color);
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
+              background: var(--background-light);
+              color: var(--text-secondary);
+              border-color: var(--border-color);
+              cursor: not-allowed;
+              transform: none;
+              box-shadow: none;
 }
 
 .status-message {
-            margin-top: 25px;
-            padding: 18px 20px;
-            border-left: 4px solid transparent;
-            display: none;
-            font-size: 15px;
-            text-align: center;
-            background-color: var(--background-light);
-            letter-spacing: 0.5px;
-            border-radius: 4px;
+              margin-top: 25px;
+              padding: 18px 20px;
+              border-left: 4px solid transparent;
+              display: none;
+              font-size: 15px;
+              text-align: center;
+              background-color: var(--background-light);
+              letter-spacing: 0.5px;
+              border-radius: 4px;
+              animation: fadeInUp 0.5s ease-out;
 }
 
 .status-message.success {
-            display: block;
-            border-left-color: #2d7e3f;
-            color: #2d7e3f;
-            background-color: #f0fdf4;
+              display: block;
+              border-left-color: #2d7e3f;
+              color: #2d7e3f;
+              background-color: #f0fdf4;
 }
 
 .status-message.error {
-            display: block;
-            border-left-color: #c0392b;
-            color: #c0392b;
-            background-color: #fef2f2;
+              display: block;
+              border-left-color: #c0392b;
+              color: #c0392b;
+              background-color: #fef2f2;
 }
 
 .status-message.loading {
-            display: block;
-            border-left-color: var(--accent-light);
-            color: var(--accent-light);
-            background-color: rgba(125, 58, 237, 0.05);
+              display: block;
+              border-left-color: var(--accent-light);
+              color: var(--accent-light);
+              background-color: rgba(125, 58, 237, 0.05);
 }
 
-/* Mobile Responsive - Improved */
+/* Scroll reveal animation */
+@media (prefers-reduced-motion: no-preference) {
+              .form-group {
+                              scroll-behavior: smooth;
+              }
+}
+
+/* Mobile Responsive */
 @media (max-width: 768px) {
-            body {
-                          padding: 20px 12px;
-            }
+              body {
+                              padding: 20px 12px;
+              }
 
-            .container {
-                          box-shadow: 0 10px 30px rgba(45, 27, 105, 0.2);
-                          border-radius: 6px;
-            }
+              .container {
+                              box-shadow: 0 10px 30px rgba(45, 27, 105, 0.2);
+                              border-radius: 6px;
+              }
 
-            header {
-                          padding: 60px 25px;
-                          border-radius: 6px 6px 0 0;
-            }
+              header {
+                              padding: 60px 25px;
+                              border-radius: 6px 6px 0 0;
+              }
 
-            header h1 {
-                          font-size: 42px;
-                          letter-spacing: 2px;
-                          margin-bottom: 12px;
-            }
+              header h1 {
+                              font-size: 42px;
+                              letter-spacing: 2px;
+                              margin-bottom: 12px;
+              }
 
-            header p {
-                          font-size: 15px;
-                          letter-spacing: 0.8px;
-            }
+              header p {
+                              font-size: 15px;
+                              letter-spacing: 0.8px;
+              }
 
-            form {
-                          padding: 35px 25px;
-            }
+              form {
+                              padding: 35px 25px;
+              }
 
-            .form-group {
-                          margin-bottom: 28px;
-            }
+              .form-group {
+                              margin-bottom: 28px;
+              }
 
-            label {
-                          font-size: 14px;
-                          letter-spacing: 0.6px;
-            }
+              label {
+                              font-size: 14px;
+                              letter-spacing: 0.6px;
+              }
 
-            input[type="text"],
-            textarea,
-            input[type="file"] {
-                          font-size: 15px;
-                          padding: 14px 16px;
-            }
+              input[type="text"],
+              textarea,
+              input[type="file"],
+              select {
+                              font-size: 15px;
+                              padding: 14px 16px;
+              }
 
-            textarea {
-                          min-height: 120px;
-            }
+              textarea {
+                              min-height: 120px;
+              }
 
-            textarea:focus {
-                          min-height: 140px;
-            }
+              textarea:focus {
+                              min-height: 140px;
+              }
 
-            .file-input-wrapper {
-                          padding: 35px 20px;
-                          border-radius: 4px;
-            }
+              .file-input-wrapper {
+                              padding: 35px 20px;
+                              border-radius: 4px;
+              }
 
-            .file-input-text {
-                          font-size: 14px;
-            }
+              .file-input-text {
+                              font-size: 14px;
+              }
 
-            .form-group.checkbox {
-                          padding-top: 20px;
-            }
+              .form-group.checkbox {
+                              padding-top: 20px;
+              }
 
-            .btn-submit {
-                          font-size: 15px;
-                          padding: 16px 18px;
-                          margin-top: 18px;
-            }
+              .btn-submit {
+                              font-size: 15px;
+                              padding: 16px 18px;
+                              margin-top: 25px;
+              }
+
+              .form-group-client {
+                              margin-top: 40px;
+                              padding: 20px;
+              }
 }
 
 @media (max-width: 480px) {
-            body {
-                          padding: 15px 10px;
-            }
+              body {
+                              padding: 15px 10px;
+              }
 
-            .container {
-                          box-shadow: 0 8px 20px rgba(45, 27, 105, 0.15);
-            }
+              .container {
+                              box-shadow: 0 8px 20px rgba(45, 27, 105, 0.15);
+              }
 
-            header {
-                          padding: 50px 20px;
-            }
+              header {
+                              padding: 50px 20px;
+              }
 
-            header h1 {
-                          font-size: 36px;
-                          letter-spacing: 1.5px;
-                          margin-bottom: 10px;
-            }
+              header h1 {
+                              font-size: 36px;
+                              letter-spacing: 1.5px;
+                              margin-bottom: 10px;
+              }
 
-            header p {
-                          font-size: 14px;
-            }
+              header p {
+                              font-size: 14px;
+              }
 
-            form {
-                          padding: 25px 18px;
-            }
+              form {
+                              padding: 25px 18px;
+              }
 
-            .form-group {
-                          margin-bottom: 22px;
-            }
+              .form-group {
+                              margin-bottom: 22px;
+              }
 
-            label {
-                          font-size: 13px;
-                          margin-bottom: 10px;
-            }
+              label {
+                              font-size: 13px;
+                              margin-bottom: 10px;
+              }
 
-            input[type="text"],
-            textarea,
-            input[type="file"] {
-                          font-size: 14px;
-                          padding: 12px 14px;
-            }
+              input[type="text"],
+              textarea,
+              input[type="file"],
+              select {
+                              font-size: 14px;
+                              padding: 12px 14px;
+              }
 
-            textarea {
-                          min-height: 100px;
-            }
+              textarea {
+                              min-height: 100px;
+              }
 
-            .file-input-wrapper {
-                          padding: 25px 15px;
-            }
+              .file-input-wrapper {
+                              padding: 25px 15px;
+              }
 
-            .btn-submit {
-                          font-size: 14px;
-                          padding: 14px 16px;
-            }
+              .btn-submit {
+                              font-size: 14px;
+                              padding: 14px 16px;
+                              margin-top: 20px;
+              }
+
+              .form-group-client {
+                              margin-top: 30px;
+                              padding: 15px;
+              }
 }
