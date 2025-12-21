@@ -1,11 +1,10 @@
-<!-- test -->
 <!DOCTYPE html>
 <html lang="fr">
   <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Formulaire de Demande - 10 Mètres Carrés</title>
-      <link rel="stylesheet" href="style.css" />
+      <link rel="stylesheet" href="style.css">
   </head>
 <body>
       <div class="container">
@@ -15,13 +14,9 @@
                 </header>
       
               <form id="demande-form">
-                          <!-- Type de Métal -->
                           <div class="form-group">
                                           <label for="metal-type">Type de Métal *</label>label>
-                                          <select 
-                                                                id="metal-type" 
-                                                                name="metalType"
-                                                                required>
+                                          <select id="metal-type" name="metalType" required>
                                                               <option value="">-- Sélectionnez un métal --</option>option>
                                                               <option value="Acier inoxydable">Acier inoxydable</option>option>
                                                               <option value="Or 18k">Or 18k</option>option>
@@ -39,65 +34,38 @@
                                           </select>select>
                           </div>div>
               
-                          <!-- Dimensions des pierres -->
                           <div class="form-group">
                                           <label for="dimensions">Dimensions des pierres *</label>label>
-                                          <textarea
-                                                                id="dimensions"
-                                                                name="dimensionsPierres"
-                                                                placeholder="Largeur, longueur et épaisseur (ex: L: 10mm, l: 5mm, é: 3mm)"
-                                                                required></textarea>
+                                          <textarea id="dimensions" name="dimensionsPierres" placeholder="Largeur, longueur et épaisseur (ex: L: 10mm, l: 5mm, é: 3mm)" required></textarea>
                           </div>div>
               
-                          <!-- Détails supplémentaires -->
                           <div class="form-group">
                                           <label for="details">Détails supplémentaires</label>label>
-                                          <textarea
-                                                                id="details"
-                                                                name="detailsSupp"
-                                                                placeholder="Ajoutez ici toute information ou précision concernant votre projet"></textarea>
+                                          <textarea id="details" name="detailsSupp" placeholder="Ajoutez ici toute information ou précision concernant votre projet"></textarea>
                           </div>div>
               
-                          <!-- Fichiers -->
                           <div class="form-group">
                                           <label for="fichiers">Fichiers (Photos ou fichiers 3D)</label>label>
                                           <div class="file-input-wrapper">
-                                                              <input 
-                                                                                        type="file" 
-                                                                                        id="fichiers" 
-                                                                                        name="fichiers" 
-                                                                                        multiple
-                                                                                        accept="image/*,.dwg,.obj,.step,.stp,.iges,.igs,.stl" />
+                                                              <input type="file" id="fichiers" name="fichiers" multiple accept="image/*,.dwg,.obj,.step,.stp,.iges,.igs,.stl">
                                                               <span class="file-input-text">Cliquez ou déposez des fichiers ici</span>span>
                                           </div>div>
                                           <small>Formats acceptés: images, DWG, OBJ, STEP, IGES, STL</small>
                           </div>div>
               
-                          <!-- Plan des pierres -->
                           <div class="form-group checkbox">
-                                          <input 
-                                                                type="checkbox" 
-                                                                id="plan-checkbox" 
-                                                                name="demanderPlan" />
+                                          <input type="checkbox" id="plan-checkbox" name="demanderPlan">
                                           <label for="plan-checkbox">Je demande un plan des pierres</label>label>
                           </div>div>
               
-                          <!-- Client (EN BAS) -->
                           <div class="form-group form-group-client">
                                           <label for="client-name">Client <span class="client-info">(pour identifier le client)</span>span></label>label>
-                                          <input
-                                                                type="text"
-                                                                id="client-name"
-                                                                name="clientName"
-                                                                readonly
-                                                                class="read-only" />
+                                          <input type="text" id="client-name" name="clientName" readonly class="read-only">
                                           <small>Pré-rempli automatiquement</small>
                           </div>div>
               
-                          <!-- Submit Button -->
                           <button type="submit" class="btn-submit">Soumettre ma demande</button>button>
               
-                          <!-- Status Message -->
                           <div id="status-message" class="status-message"></div>div>
               </form>form>
       </div>div>
