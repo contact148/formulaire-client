@@ -1,76 +1,93 @@
-hhhh<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Demande CAO</title>
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css" />
   </head>
-<body>
-  <div class="container">
-    <div class="logo-section">
-      <img src="logo.png" alt="Logo 10 Metres Carres" class="logo">
-    </>
-    <header>
-      <h1>Demande CAO</h1>
-    <p class="subtitle">Decrivez votre projet</p>>
-    <div class="info-grid">
-    <Conception 3D 48h</
-    <Modifications 24-48h</
-    <Complexe 90 EUR HT</
-    <Simple 70 EUR HT</
-    <WhatsApp 07 69 96 39 81</
-    <9h-18h Lun-Sam</
-    </
-    </header>>
-  <form id="form">
-  <div class="form-group">
-    <label for="metal">Type de Metal</label>
-    <select id="metal" name="metal" required>
-      <option value="">Selectionnez</option>option>
-      <option value="Or Jaune 18k">Or Jaune 18k</option>option>
-      <option value="Or blanc 18k">Or blanc 18k</option>option>
-      <option value="Or Rose 18k">Or Rose 18k</option>option>
-      <option value="Argent 925">Argent 925</option>option>
-      <option value="Platine">Platine</option>option>
-      <option value="Autre">Autre</option>option>
-    </
-  </
-    <div class="form-group">
-      <label for="dimensions">Dimensions</label>
-      <textarea id="dimensions" name="dimensions" placeholder="Largeur, longueur, epaisseur" required></textarea>
-    </
-    <div class="form-group">
-      <label for="details">Details</label>
-      <textarea id="details" name="details" placeholder="Precisions sur votre demande"></textarea>
-    </
-    <div class="form-group">
-      56
-      label>
-      <div class="file-input">
-        <input type="file" id="files" name="files" multiple>
-        <span>Cliquez ou deposez vos fichiers</span>
-      </
-    <small>Images, DWG, OBJ, STEP, IGES, STL</small>
-    </
-  <div class="form-group">
-<label for="client">Client</label>label>  <input type="text" id="client" name="client" readonly class="read-only">
-  </
-  <button type="submit" class="btn-submit">Envoyer</button>button>
-  <div id="success" class="success-msg" style="display:none;">
-  <div class="success-text">
-  <p class="title">Formulaire envoye Merci</p>p>
-  <p>Commande traitee en moyenne sous 48h</p>
-  <p>Si infos manquent contact par WhatsApp</p>
-  </
-  <button type="button" class="btn-new" onclick="location.reload()">Envoyer autre reponse</button>button>
-  </
-  </form>form>
-  </
-<script src="script.js"></script>
-</body>
-</html>html></p></p></small></span>
-  </</</h1>
-    </header>
-</body></title>
-  </head>
+  <body>
+    <div class="container">
+      <div class="logo-section">
+        <img src="logo.png" alt="Logo" class="logo" />
+      </div>
+
+      <header>
+        <h1>Demande CAO</h1>
+        <p class="subtitle">Décrivez votre projet</p>
+
+        <div class="info-section" role="note" aria-label="Informations">
+          <p>📐 Conception 3D : 48h</p>
+          <p>🔧 Modifications : 24–48h</p>
+          <p>💎 Complexe : 90 EUR HT</p>
+          <p>✨ Simple : 70 EUR HT</p>
+          <p>💬 WhatsApp : 07 69 96 39 81</p>
+          <p>📅 9h–18h (Lun–Sam)</p>
+        </div>
+      </header>
+
+      <form id="demande-form" novalidate>
+        <div class="form-group">
+          <label for="metal">Type de métal</label>
+          <select id="metal" name="metal" required>
+            <option value="">Sélectionnez</option>
+            <option value="Or Jaune 18k">Or Jaune 18k</option>
+            <option value="Or blanc 18k">Or blanc 18k</option>
+            <option value="Or Rose 18k">Or Rose 18k</option>
+            <option value="Argent 925">Argent 925</option>
+            <option value="Platine">Platine</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="dimensions">Dimensions</label>
+          <textarea
+            id="dimensions"
+            name="dimensions"
+            placeholder="Largeur, longueur, épaisseur…"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="details">Détails</label>
+          <textarea
+            id="details"
+            name="details"
+            placeholder="Précisions sur votre demande (optionnel)"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="fichiers">Fichiers</label>
+          <div class="file-input-wrapper" tabindex="0" role="button" aria-label="Ajouter des fichiers">
+            <input type="file" id="fichiers" name="fichiers" multiple />
+            <span class="file-input-text">Cliquez ou déposez des fichiers ici</span>
+          </div>
+          <small>Images, DWG, OBJ, STEP, IGES, STL</small>
+        </div>
+
+        <div class="form-group form-group-client">
+          <label for="client-name">
+            Client <span class="client-info">(pré-rempli via votre lien)</span>
+          </label>
+          <input type="hidden" id="client-id" name="clientId" />
+          <input type="text" id="client-name" name="clientName" readonly class="read-only" />
+        </div>
+
+        <button type="submit" class="btn-submit">Envoyer</button>
+        <div id="status-message" class="status-message" aria-live="polite"></div>
+      </form>
+
+      <div id="success" class="success-msg" hidden>
+        <p class="title">Formulaire envoyé — merci</p>
+        <p>Commande traitée en moyenne sous 48h.</p>
+        <p>Si des infos manquent, nous vous contacterons par WhatsApp.</p>
+        <button type="button" class="btn-new" onclick="location.reload()">Envoyer une autre demande</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
